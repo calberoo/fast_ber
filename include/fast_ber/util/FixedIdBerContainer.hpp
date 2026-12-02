@@ -76,9 +76,9 @@ class FixedIdBerContainer
 };
 
 template <typename Identifier>
-FixedIdBerContainer<Identifier>::FixedIdBerContainer() noexcept : m_data()
+FixedIdBerContainer<Identifier>::FixedIdBerContainer() noexcept
+    : m_data(fast_ber::encoded_length(0, Identifier{}))
 {
-    m_data.resize(fast_ber::encoded_length(0, Identifier{}));
     encode_header(absl::Span<uint8_t>(m_data), 0, Identifier{}, Construction::primitive);
 }
 
